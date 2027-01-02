@@ -79,6 +79,7 @@ pre{white-space:pre-wrap;text-align:left;background:var(--card);border-radius:16
 footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;color:var(--mute);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 @media (prefers-reduced-motion:no-preference){.fly{animation:fly 1.1s cubic-bezier(.2,.8,.2,1) both}@keyframes fly{from{transform:translateX(-40vw);opacity:0}}.view{animation:in .3s ease}@keyframes in{from{opacity:0;transform:translateY(10px)}}}
 .sw{display:flex;align-items:center;gap:8px;padding:0 18px 16px;flex-wrap:wrap}.sw span[data-cc]{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);cursor:pointer;box-shadow:inset 0 0 0 2px var(--card)}.sw span.on{border-color:var(--ink)}.swn{font-size:13px;margin-left:4px}
+.own{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);background:var(--card);border-radius:22px;overflow:hidden;color:inherit;text-decoration:none}.own img{width:100%;height:100%;max-height:340px;object-fit:cover;object-position:50% 45%;display:block}.own>span{padding:22px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:10px}.own b{font:800 clamp(20px,4.6vw,36px)/1.05 Unbounded,sans-serif}.own i{font:800 14px/1 Unbounded,sans-serif;background:var(--acc);color:#fff;border-radius:14px;padding:15px 20px}
 </style>
 </head>
 <body>
@@ -142,6 +143,7 @@ function render(top=true){
  const p=S.p;
  if(S.view==="list"){
   app.innerHTML=`<div class="view"><section class="hero"><h1>Bullet</h1><img class="fly" src="img/bullet.svg" alt=""><p class="slogan">Бьёт точно в стиль.</p><p>Что-то ждёт вас в наличии, что-то шьём под заказ — с нашим принтом или с вашим.</p></section>
+  <a class="own" href="svoj/"><img src="svoj/g/kajtri.jpg" alt="Лимонная футболка с именной кайтовой линией"><span><b>Свой заказ</b><span class="mute">Выбери футболку, принт и шрифт или напиши своё. Печатаем под заказ.</span><i>Собрать</i></span></a>
   <div class="sec"><h2>Женский дроп</h2><span class="mute">3 шт. в наличии</span></div>
   <div class="grid">${cardsH(products.filter(x=>x.women))}</div>
   <div class="sec"><h2>Детский дроп</h2><span class="mute">3 шт. в наличии, остальное сошьём под заказ</span></div>
