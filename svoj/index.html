@@ -60,7 +60,7 @@ dialog{max-height:calc(100dvh - 32px);overflow:auto;max-width:520px}dialog input
 <div class="lb">Получение</div><div class="r"><button class="chip" data-o="Самовывоз">Самовывоз</button><button class="chip" data-o="Доставка">Доставка</button></div>
 <div id="aw"><label class="lb" for="fa">Адрес доставки</label><input id="fa" autocomplete="street-address" placeholder="Отель или улица" maxlength="120"></div>
 
-<label class="lb" for="fk">Комментарий</label><textarea id="fk" rows="3" maxlength="500" placeholder="Хочу принт зелёного цвета"></textarea><p class="hint">Не нашёл свой принт, шрифт или цвет? Напиши здесь.</p>
+<label class="lb" for="fk">Комментарий</label><textarea id="fk" rows="3" maxlength="230" placeholder="Хочу принт зелёного цвета"></textarea><p class="hint">Не нашёл свой принт, шрифт или цвет? Напиши здесь.</p>
 <p class="hint">Цену, наличие и срок обсудим. Можно сразу написать менеджеру: <a class="in" href="https://t.me/Bullet_MNG" target="_blank" rel="noopener">Bullet Manager</a></p><p class="err" id="fe" role="alert"></p>
 <button class="cta" id="send">Отправить</button></div>
 <div id="ok" hidden><p id="okt" role="status"></p><a class="cta" id="bot" target="_blank" rel="noopener">Следить в Телеграме</a><p class="hint">Бот не обязателен, мы и так вам напишем. Вопросы: <a class="in" href="https://t.me/Bullet_MNG" target="_blank" rel="noopener">Bullet Manager</a></p></div>
@@ -133,7 +133,7 @@ $('own').addEventListener('input',e=>{S.t=e.target.value;draw()});$('ini').addEv
 let busy=false;const send=b=>{if(busy)return;const v=i=>$(i).value.trim(),E=t=>{$('fe').textContent=t};
  if(need()&&!v('fk'))return E('Опишите в комментарии, какой принт вы хотите'),$('fk').focus();if(!v('fn'))return E('Укажите имя'),$('fn').focus();if(!v('fc'))return E('Укажите, куда вам написать'),$('fc').focus();if(S.o==='Доставка'&&!v('fa'))return E('Укажите адрес'),$('fa').focus();E('');
  let u=null;try{u=Telegram.WebApp.initDataUnsafe.user}catch(e){}
- const data={tgid:u&&u.id?String(u.id):'',key:'',item:'Своя футболка под заказ. '+full().join('. '),size:size(),qty:S.q,sum:'',name:v('fn'),contact:v('fc'),get:S.o,address:S.o==='Доставка'?v('fa'):'',pay:'Уточнить',comment:('ЗАПРОС, под заказ. '+v('fk')).trim()};
+ const it=full().join('. ');const data={tgid:u&&u.id?String(u.id):'',key:'',item:it.slice(0,200),size:size(),qty:S.q,sum:'',name:v('fn'),contact:v('fc'),get:S.o,address:S.o==='Доставка'?v('fa'):'',pay:'Уточнить',comment:['ЗАПРОС, под заказ.',v('fk'),size().length>10?'Размер: '+size()+'.':'',it.length>200?'Целиком: '+it:''].filter(Boolean).join(' ')};
  const done=(t,id)=>{$('fm').hidden=true;$('ok').hidden=false;$('okt').textContent=t;$('bot').hidden=!id||!!data.tgid;if(id)$('bot').href='https://t.me/Bullet_order_bot?start='+encodeURIComponent(id)};
  if(!LIVE)return done('Это превью, запрос не отправлен.');
  busy=true;b.textContent='Отправляем…';const end=()=>{busy=false;b.textContent='Отправить'};
